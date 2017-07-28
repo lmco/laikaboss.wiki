@@ -5,13 +5,13 @@ These install instructions are based on the installation of Laika BOSS on the mi
 There are several packages which are only available in [Extra Packages for Enterprise Linux](https://fedoraproject.org/wiki/EPEL) (EPEL). Note that EPEL is not required if your OS is Fedora. 
 
     yum install -y epel-release  # Not needed if Fedora
-    yum install -y wget vim unzip # just in case it is not on the system
+    yum install -y wget vim unzip
 
 
 # Usability (optional)
 Although not required, having these packages installed will either help in parsing log data or troubleshooting signatures.
 
-    yum install -y yara jq  # not needed to LB but probably a good idea to have it
+    yum install -y yara jq
 
 
 # Laika BOSS Client Library (required)
@@ -47,9 +47,9 @@ The Laika BOSS scanning modules are REQUIRED if your install will be used to sca
     # Required packages
     pip install cffi six IPy fluent-logger  
     pip install olefile pylzma pyclamd
-    pip install ssdeep #ssdeep requires yum install ssdeep-devel
+    pip install ssdeep
     pip install pexpect oletools pyasn1
-    pip install javatools # for meta_java_class.py and meta_java_manifest.py
+    pip install javatools
     
 
     # Module explode_rar.py needs unrar and py-unrar2. Note that unrar less than v5.3 has a different timestamp format than the newer versions. If you chose to install the newer version, then you must patch py-unrar2 to understand the new timestamp format. This is demonstrated below.
