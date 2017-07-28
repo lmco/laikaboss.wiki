@@ -4,9 +4,10 @@ These install instructions are based on the installation of Laika BOSS on the mi
 # Prerequisites
 There are several packages which are only available in [Extra Packages for Enterprise Linux](https://fedoraproject.org/wiki/EPEL) (EPEL). Note that EPEL is not required if your OS is Fedora. 
 
+```bash
     yum install -y epel-release  # Not needed if Fedora
     yum install -y wget vim unzip
-
+```
 
 # Usability (optional)
 Although not required, having these packages installed will either help in parsing log data or troubleshooting signatures.
