@@ -1,5 +1,5 @@
 # Introduction
-The scanning that is conducted by Laika BOSS consists of individual [modules] (https://github.com/lmco/laikaboss/tree/master/laikaboss/modules).Each module is its own program that focuses on a particular sub-component of the overall file analysis. 
+The scanning that is conducted by Laika BOSS consists of individual [modules](https://github.com/lmco/laikaboss/tree/master/laikaboss/modules).Each module is its own program that focuses on a particular sub-component of the overall file analysis. 
 
 The current modules that exist use a naming format to classify the purpose of the module:
 * DECODE   - Performs a decode action (e.g. base64 decode)
