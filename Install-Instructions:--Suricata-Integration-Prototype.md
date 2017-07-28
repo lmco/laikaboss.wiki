@@ -6,7 +6,9 @@ Once you've enabled file extraction and the optional Redis integration in Surica
 
 Note that it requires the `python-redis` module.
 
+```
    pip install python-redis
+```
 
 First, start `laikad.py` in async mode:
 
