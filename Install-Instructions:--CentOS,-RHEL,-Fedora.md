@@ -10,7 +10,29 @@ There are several packages which are only available in [Extra Packages for Enter
 
 # Usability (optional)
 Although not required, having these packages installed will either help in parsing log data or troubleshooting signatures.
+
     yum install -y yara jq  # not needed to LB but probably a good idea to have it
+
+
+# Laika BOSS Client Library (required)
+The Laika BOSS client library includes the framework (laika.py) for the object module and dispatching logic. It also includes the code for running Laika as a deamonized, networked service using the ZeroMQ broker. Lastly, it provides cloudscan which is a command-line client for sending a local system file to a running service instance of Laika (laikad).
+  
+    # Create a directory to download and build all the required sources
+    mkdir -p /usr/local/src/
+    
+    # Install needed packages
+    yum install -y python27 python-pip gcc redhat-rpm-config python-devel python-zmq
+    pip install --upgrade pip # Recommended by not required
+    pip install yara-python
+    pip install interruptingcow
+    
+    # Download the Laika BOSS code
+    cd /usr/local/src/
+    wget https://github.com/lmco/laikaboss/archive/master.zip
+    unzip master.zip
+    rm -f master.zip
+    cd laikaboss-master
+    python setup.py install
 
 
 # Scanning Modules (optional)
@@ -31,8 +53,7 @@ The Laika BOSS scanning modules are REQUIRED if your install will be used to sca
     
 
     # Module explode_rar.py needs unrar and py-unrar2. Note that unrar less than v5.3 has a different timestamp format than the newer versions. If you chose to install the newer version, then you must patch py-unrar2 to understand the new timestamp format. This is demonstrated below.
-    ########################################################
-    
+        
     # Download the latest version of unrar from http://download1.rpmfusion.org/nonfree/fedora/updates/25/x86_64/repoview/unrar.html (below link may be out of date by the time you read this)
     yum install -y http://download1.rpmfusion.org/nonfree/fedora/updates/25/x86_64/u/unrar-5.5.5-1.fc25.x86_64.rpm
     pip install py-unrar2
@@ -74,27 +95,7 @@ The Laika BOSS scanning modules are REQUIRED if your install will be used to sca
     python setup.py install
     
     
-# Laika BOSS Client Library 
-The Laika BOSS client library includes the framework (laika.py) for the object module and dispatching logic. It also includes the code for running Laika as a deamonized, networked service using the ZeroMQ broker. Lastly, it provides cloudscan which is a command-line client for sending a local system file to a running service instance of Laika (laikad).
-  
-    # Create a directory to download and build all the required sources
-    mkdir -p /usr/local/src/
-    
-    # Install needed packages
-    yum install -y python27 python-pip gcc redhat-rpm-config python-devel python-zmq
-    pip install --upgrade pip # Recommended by not required
-    pip install yara-python
-    pip install interruptingcow
-    
-    # Download the Laika BOSS code
-    cd /usr/local/src/
-    wget https://github.com/lmco/laikaboss/archive/master.zip
-    unzip master.zip
-    rm -f master.zip
-    cd laikaboss-master
-    python setup.py install
-    
-
+ 
 # Milter and Redis (optional)
 The Milter mail transfer agents integration (laikamilter.py) requires python-milter. The Suricata Integration Prototype (laika_redis_client.py) requires python-redis. 
 
