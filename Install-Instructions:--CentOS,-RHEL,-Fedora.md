@@ -100,8 +100,5 @@ The Laika BOSS scanning modules are REQUIRED if your install will be used to sca
 # Milter and Redis (optional)
 The Milter mail transfer agents integration (laikamilter.py) requires python-milter. The Suricata Integration Prototype (laika_redis_client.py) requires python-redis. 
 
-    # Milter mail transfer agents interaction (laikamilter.py)
-    # Download and install python-milter from http://pythonhosted.org/milter/
-
-    # Suricata Integration Prototype (laika_redis_client.py)
-    pip install python-redis
+See [instructions here] (https://github.com/lmco/laikaboss/wiki/Install-Instructions:--Milter)
+    
