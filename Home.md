@@ -13,3 +13,7 @@ See the links for OPTIONAL [milter integration](https://github.com/lmco/laikabos
 
 ## What is the difference between the standalone and network instance?
 * See this [Wiki entry](https://github.com/lmco/laikaboss/wiki/Use-Cases-and-Examples#networkvsstandalone)
+
+## External sources of information
+* [SmuSec](http://smusec.blogspot.de/2015/08/what-laika-boss-means-to-nids.html)
+* [Laika BOSS and BRO integration](https://medium.com/@jshlbrd/laika-boss-bro-laikabro-d324d99fddae)
