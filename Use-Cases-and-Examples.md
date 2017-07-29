@@ -3,7 +3,6 @@
 2. [Network vs. Standalone Instance](#networkvsstandalone)  
 2.1. [Standalone Instance](#standalone)  
 2.2. [Network Instance](#network)  
-3. [Emphasis](#emphasis)
 
 <a name="introduction"/>
 
@@ -52,12 +51,18 @@ $ ./laika.py ~/test_files/testfile.cws.swf | jq '.scan_result[] | { "file type" 
 
 ## Networked instance (`laikad.py` + `cloudscan.py`)
 
-In the network instance, you must first start the laika daemon `laikad.py' which will listen for connections from the client. 
+In the network instance, you must first start the laika daemon `laikad.py` which will listen for connections from the client. Configuration for client listen port is found in `etc/laikad/laikad.conf`.
 
 ```javascript
 $ ./laikad.py
 ```
-The client using `cloudscan.py` sends the file to the server. The below is an example scan of a SWF file that is then parsed with jq. The scanning of the file itself is occurring on the server running the laika daemon.
+The client using `cloudscan.py` sends the file to the server. The client must be configured to point to the IP address and port of the server running `laikad.py`. The "broker_host" should be changed in file `etc/cloudscan/cloudscan.conf` to point to the correct destination. For example, the below points cloudscan to IP 10.1.1.200 port 5558:
+
+```
+ 'broker_host': 'tcp://10.1.1.200:5558',
+```
+
+The below is an example scan of a SWF file that is then parsed with jq. The scanning of the file itself is occurring on the server running the laika daemon.
 
 ```javascript
 $ ./cloudscan.py ~/test_files/testfile.cws.swf | jq '.scan_result[] | { "file type" : .fileType, "flags" : .flags, "md5" : .objectHash }'
