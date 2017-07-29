@@ -88,10 +88,12 @@ $ ./cloudscan.py ~/test_files/testfile.cws.swf | jq '.scan_result[] | { "file ty
 ```
 
 <a name="usecases"/>
+
 # Use Cases and Examples
 The best way to introduce Laika BOSS is to give several examples of its use.
 
 <a name="emailattachment"/>
+
 ## Email with Attachment
 
 In example one, you feed Laika an email with a Office document (OLE) attachment. Laika will parse the contents of the email and extract all of the message objects. In this case, it extracts a plain text object, an HTML object, and an Office Word attachment. Before moving on, it generates metadata about the email (e.g. email addreses, IPs, domains, etc.). Next Laika moves on and determines that the Word document is in OLE format so it extracts the OLE streams. In one one of the streams, a VBA macro is discoverd so Laika extracts that too. All objects feed into and extracted by Laika are scanned by Yara and ClamAV. The conclusion is an output of the scan results and collected metadata in JSON format. Optionally, Laika will place the extracted contents into a folder for manual review.
@@ -108,11 +110,13 @@ In example one, you feed Laika an email with a Office document (OLE) attachment.
 ```
 
 <a name="rtfzip"/>
-# RTF inside ZIP
+
+## RTF inside ZIP
 
 You scan a ZIP file called MyArchive.zip. Laika extracts the single item from the ZIP file. It determines that the extracted item is an RTF. It extracts all of the embedded objects from the RTF of which one is an EXE. Liaka collects metadata on the EXE. The conclusion is an output of the scan results and collected metadata in JSON format. Optionally, Laika will place the extracted contents into a folder for manual review.
 
-The below output is running the same scan four times against the same file using a different jq command to give a basic example of how the chain of events occur for the scan. 
+#### Example with `Laika.py`
+The **below output is running the same scan four times against the same file using a different jq command to give a basic example of how the chain of events occur** for the scan. i.e. a single scan provides the same results as all of the below and the below is done in a repetitive way for illustration.
 
 The first output, with a depth of zero, is the initial input file. It is "0" in the order and has no sourceModule.
 
@@ -161,7 +165,7 @@ $ laika.py MyArchive.zip  | jq '.scan_result[]|select(.depth == 3)| .filename, .
 "META_PE"
 8
 ```
-
+#### Example with `cloudscan.py`
 Optionally, using the [Laika daemon and cloudscan](https://github.com/lmco/laikaboss/wiki/Use-Cases-and-Examples#network) with a return level of full, the files extracted during the scan will be placed in a folder along with a text file of the scan results. Notice in the below output that all the files shown in the above laika.py output is in a folder which can then be used for manual interaction with the files.
 
 ```
@@ -178,11 +182,13 @@ b'.rdata'
 b'.reloc'
 b'.rsrc'
 b'.text'
-e_rtf_object_00003171.olepackage
-e_zip_WordRTFdocx.rtf
+e_rtf_object_00003171.olepackage  # This is an EXE and originated in the RTF
+e_zip_WordRTFdocx.rtf             # This is the RTF that originated in the ZIP
 MyArchive.zip
 ```
 
+#### Diagram
+The below diagram illustrates how the ZIP is exploded into its various pieces and logged.
 
 ```
  +-----------------------------------------------+  output  +-------------------------------+
