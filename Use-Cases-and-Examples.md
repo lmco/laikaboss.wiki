@@ -127,14 +127,14 @@ $ laika.py MyArchive.zip | jq '.scan_result[]|select(.depth == 0)| .filename, .s
 0
 ```
 
-The EXPLODE_ZIP (the sourceModule) module extracts an RTF from the zip and names it "e_zip_WordRTFdocx.rtf."
+The EXPLODE_ZIP (the sourceModule) [module](https://github.com/lmco/laikaboss/wiki/Scanning-Module-List) extracts an RTF from the zip and names it "e_zip_WordRTFdocx.rtf."
 ```
 $ laika.py MyArchive.zip | jq '.scan_result[]|select(.depth == 1)| .filename, .sourceModule, .order'
 "e_zip_WordRTFdocx.rtf"
 "EXPLODE_ZIP"
 1
 ```
-The EXPLODE_RTF module extracts an ole package from the RTF and names it "e_rtf_object_00003171.olepackage."
+The EXPLODE_RTF [module](https://github.com/lmco/laikaboss/wiki/Scanning-Module-List) extracts an ole package from the RTF and names it "e_rtf_object_00003171.olepackage."
 
 ```
 $ laika.py MyArchive.zip  | jq '.scan_result[]|select(.depth == 2)| .filename, .sourceModule, .order'
@@ -143,7 +143,7 @@ $ laika.py MyArchive.zip  | jq '.scan_result[]|select(.depth == 2)| .filename, .
 2
 ```
 
-The "META_PE" module creates metadata (not shown) and extracts objects from the PE file.
+The "META_PE" [module](https://github.com/lmco/laikaboss/wiki/Scanning-Module-List) creates metadata (not shown) and extracts objects from the PE file.
 ```
 $ laika.py MyArchive.zip  | jq '.scan_result[]|select(.depth == 3)| .filename, .sourceModule, .order'
 "b'.text'"
